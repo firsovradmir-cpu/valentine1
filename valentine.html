@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Лизы 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #666;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 14px 22px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff4e8a;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.08);
+}
+
+#no {
+    background: #eee;
+    position: absolute;
+}
+
+.notice {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ff4e8a;
+    min-height: 20px;
+}
+
+.final {
+    font-size: 22px;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Сердечки */
+.heart {
+    position: fixed;
+    color: #ff4e8a;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 18px;
+    }
+    button {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Лиза, будешь моим Валентином? 💘</h1>
+    <div class="subtitle">Подумай хорошо 😌</div>
+
+    <div class="buttons">
+        <button id="yes">Да 💖</button>
+        <button id="no">Нет 😈</button>
+    </div>
+
+    <div class="notice" id="notice"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const notice = document.getElementById("notice");
+const container = document.querySelector(".container");
+
+let attempts = 0;
+
+// Убегающая кнопка
+function moveNoButton() {
+    const x = Math.random() * (container.clientWidth - noBtn.clientWidth);
+    const y = Math.random() * (container.clientHeight - noBtn.clientHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", () => {
+    attempts++;
+    moveNoButton();
+
+    if (attempts === 2) {
+        notice.textContent = "Хммм... 🤨";
+    }
+
+    if (attempts === 3) {
+        notice.textContent = "Ты правда не хочешь? 🥺";
+    }
+});
+
+// Мобильная версия (для тача)
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    attempts++;
+    moveNoButton();
+
+    if (attempts === 3) {
+        notice.textContent = "Ты правда не хочешь? 🥺";
+    }
+});
+
+// Кнопка Да
+yesBtn.addEventListener("click", () => {
+    document.getElementById("main").innerHTML =
+        "<div class='final'>Я так и знал 😌💖<br><br>Ты сделала меня счастливым 🥹</div>";
+    startHearts();
+});
+
+// Летающие сердечки
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
